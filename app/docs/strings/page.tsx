@@ -21,7 +21,7 @@ export default function StringsPage() {
             <DocsHeading level={2}>Creating Strings</DocsHeading>
 
             <DocsParagraph>
-                In Rui, strings are created by enclosing text in double quotes. Use <InlineCode>suppose</InlineCode> to declare string variables:
+                Enclose strings in single or double quotes. Double-quoted strings support interpolation.
             </DocsParagraph>
 
             <CodeBlock>
@@ -35,6 +35,16 @@ write(name)        // Output: Alice
 write(message)     // Output: Hello, World!
 write(empty)       // Output: (empty line)`}
             </CodeBlock>
+
+            <DocsHeading level={2}>Interpolation</DocsHeading>
+            <DocsParagraph>
+                Put a Rui expression inside braces in a double-quoted string to insert its value. Single-quoted strings keep braces literal. Interpolation expressions can contain comments and other interpolated strings.
+            </DocsParagraph>
+            <CodeBlock>{`suppose name = "Ada"
+write("Hello, {name.upper()}!")      // Hello, ADA!
+write('Literal {name}')             // Literal {name}
+write("Result: {1 /* } */ + 2}")     // Result: 3
+write("Outer {"inner {name}"}")     // Outer inner Ada`}</CodeBlock>
 
             <DocsHeading level={2}>String Indexing</DocsHeading>
 

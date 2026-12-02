@@ -101,7 +101,7 @@ write("Final: " + numbers)
 // Find sum
 suppose sum = 0
 suppose i = 0
-until (i < length(numbers)) {
+until (i >= length(numbers)) {
     sum = sum + numbers[i]
     i = i + 1
 }
@@ -138,7 +138,7 @@ write("Word count: " + length(words))
 // Find longest word
 suppose longest = words[0]
 suppose i = 1
-until (i < length(words)) {
+until (i >= length(words)) {
     if (length(words[i]) > length(longest)) {
         longest = words[i]
     }
@@ -160,7 +160,7 @@ write("Student Grade Report:")
 write("====================")
 
 suppose i = 0
-until (i < length(scores)) {
+until (i >= length(scores)) {
     suppose score = scores[i]
     suppose grade = ""
     
@@ -183,7 +183,7 @@ until (i < length(scores)) {
 // Calculate class average
 suppose total = 0
 suppose j = 0
-until (j < length(scores)) {
+until (j >= length(scores)) {
     total = total + scores[j]
     j = j + 1
 }
@@ -224,7 +224,7 @@ write("Hobbies: " + person.hobbies)
 // Display hobbies
 write("Hobby List:")
 suppose k = 0
-until (k < length(person.hobbies)) {
+until (k >= length(person.hobbies)) {
     write("- " + person.hobbies[k])
     k = k + 1
 }`}
@@ -253,7 +253,7 @@ write("Factorial of " + num + ": " + factorial(num))
 suppose numbers = [1, 2, 3, 4, 5, 6]
 write("Factorial Table:")
 suppose i = 0
-until (i < length(numbers)) {
+until (i >= length(numbers)) {
     suppose n = numbers[i]
     write(n + "! = " + factorial(n))
     i = i + 1
@@ -291,7 +291,7 @@ define calculateAverage(student) {
     
     suppose sum = 0
     suppose i = 0
-    until (i < length(student.grades)) {
+    until (i >= length(student.grades)) {
         sum = sum + student.grades[i]
         i = i + 1
     }
@@ -335,7 +335,7 @@ addGrade(students[2], 79)
 
 // Display student information
 suppose i = 0
-until (i < length(students)) {
+until (i >= length(students)) {
     suppose student = students[i]
     suppose average = calculateAverage(student)
     suppose letterGrade = getLetterGrade(average)

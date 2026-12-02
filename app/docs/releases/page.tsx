@@ -20,7 +20,13 @@ export default function ReleasesPage() {
                 new features, bug fixes, and improvements made to the language.
             </DocsParagraph>
 
-            <DocsHeading level={2}>Latest Release: v1.0.9</DocsHeading>
+            <DocsHeading level={2}>Current source tree</DocsHeading>
+
+            <DocsParagraph>
+                See <DocsLink href="/docs/recent-additions">Recent Additions</DocsLink> for changes in the current source tree and links to their documentation.
+            </DocsParagraph>
+
+            <DocsHeading level={2}>v1.0.9</DocsHeading>
 
             <DocsParagraph>
                 <DocsStrong>Release Date: 19 September 2025</DocsStrong>
@@ -186,18 +192,6 @@ export default function ReleasesPage() {
             <DocsList>
                 <DocsListItem><DocsStrong>Project Launch:</DocsStrong> Rui programming language officially launched</DocsListItem>
                 <DocsListItem><DocsStrong>Core Vision:</DocsStrong> Beginner-friendly programming language inspired by JavaScript</DocsListItem>
-            </DocsList>
-
-            <DocsHeading level={2}>Upcoming Features</DocsHeading>
-
-            <DocsParagraph>
-                We&apos;re constantly working on improving Rui. Here&apos;s what you can expect:
-            </DocsParagraph>
-
-            <DocsList>
-                <DocsListItem> Advanced data structures and more built-in functions</DocsListItem>
-                <DocsListItem> File I/O operations and module system</DocsListItem>
-                <DocsListItem> Major language improvements and performance optimizations</DocsListItem>
             </DocsList>
 
             <DocsHeading level={2}>Contributing</DocsHeading>

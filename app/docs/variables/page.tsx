@@ -71,7 +71,7 @@ export default function VariablesPage() {
             </DocsParagraph>
 
             <CodeBlock>
-                suppose 123name = &quot;invalid&quot;  {`{/* Cannot start with a number */}`}{'\n'}suppose first-name = &quot;invalid&quot;  {`{/* Cannot contain hyphens */}`}{'\n'}suppose if = &quot;invalid&quot;  {`{/* Cannot use reserved words */}`}
+                suppose 123name = &quot;invalid&quot;  {`// Cannot start with a number`}{'\n'}suppose first-name = &quot;invalid&quot;  {`// Cannot contain hyphens`}{'\n'}suppose if = &quot;invalid&quot;  {`// Cannot use reserved words`}
             </CodeBlock>
 
             <DocsHeading level={2}>Using Variables</DocsHeading>
@@ -91,8 +91,20 @@ export default function VariablesPage() {
             </DocsParagraph>
 
             <CodeBlock>
-                suppose count = 5{'\n'}write(count)  // Prints: 5{'\n'}{'\n'}suppose count = 10{'\n'}write(count)  // Prints: 10
+                suppose count = 5{'\n'}write(count)  // Prints: 5{'\n'}{'\n'}count = 10{'\n'}write(count)  // Prints: 10
             </CodeBlock>
+
+            <DocsHeading level={2}>Destructuring</DocsHeading>
+            <DocsParagraph>
+                A bracket pattern binds array values by position. An object pattern binds properties by name. Use <InlineCode>key: localName</InlineCode> to give a property a different local name. Quoted keys require a local name. Missing entries bind to <InlineCode>null</InlineCode>.
+            </DocsParagraph>
+            <CodeBlock>{`suppose [first, second] = [10, 20]
+suppose {name, city} = {name: "Ada", city: "London"}
+write(first, second)
+write(name, city)`}</CodeBlock>
+            <CodeBlock>{`suppose profile = {name: "Ada", "postal code": "12345"}
+suppose {name: displayName, "postal code": zip, age} = profile
+write(displayName, zip, age)   // Ada 12345 null`}</CodeBlock>
 
             <DocsHeading level={2}>Variable Types</DocsHeading>
 
@@ -109,7 +121,7 @@ export default function VariablesPage() {
             <DocsHeading level={3}>Strings</DocsHeading>
 
             <CodeBlock>
-                suppose greeting = &quot;Hello&quot;{'\n'}suppose name = &apos;World&apos;{'\n'}suppose multiline = &quot;This is a{'\n'}multiline string&quot;
+                suppose greeting = &quot;Hello&quot;{'\n'}suppose name = &apos;World&apos;{'\n'}suppose multiline = &quot;This is a\nmultiline string&quot;
             </CodeBlock>
 
             <DocsHeading level={3}>Booleans</DocsHeading>
@@ -135,7 +147,7 @@ export default function VariablesPage() {
             </DocsParagraph>
 
             <CodeBlock>
-                {`{/* Store user information */}`}{'\n'}suppose name = &quot;Alice&quot;{'\n'}suppose age = 25{'\n'}suppose city = &quot;New York&quot;{'\n'}{'\n'}{`{/* Display the information */}`}{'\n'}write(&quot;Name: &quot; + name){'\n'}write(&quot;Age: &quot; + age){'\n'}write(&quot;City: &quot; + city){'\n'}{'\n'}{`{/* Calculate and display age next year */}`}{'\n'}suppose nextYearAge = age + 1{'\n'}write(&quot;Next year, &quot; + name + &quot; will be &quot; + nextYearAge + &quot; years old&quot;)
+                {`// Store user information`}{'\n'}suppose name = &quot;Alice&quot;{'\n'}suppose age = 25{'\n'}suppose city = &quot;New York&quot;{'\n'}{'\n'}{`// Display the information`}{'\n'}write(&quot;Name: &quot; + name){'\n'}write(&quot;Age: &quot; + age){'\n'}write(&quot;City: &quot; + city){'\n'}{'\n'}{`// Calculate and display age next year`}{'\n'}suppose nextYearAge = age + 1{'\n'}write(&quot;Next year, &quot; + name + &quot; will be &quot; + nextYearAge + &quot; years old&quot;)
             </CodeBlock>
 
             <DocsHeading level={2}>Next Steps</DocsHeading>

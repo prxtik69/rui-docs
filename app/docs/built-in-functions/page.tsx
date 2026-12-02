@@ -28,7 +28,9 @@ export default function BuiltInFunctionsPage() {
             </DocsParagraph>
 
             <CodeBlock>
-                {`write("Hello, World!")
+                {`suppose name = "Ada"
+suppose age = 36
+write("Hello, World!")
 write("Multiple", "arguments", "supported")
 write("Name: " + name)
 write("Age: " + age)`}
@@ -108,6 +110,15 @@ write("Parse float: " + parseFloat("3.14")) // 3.14
 write("Join array: " + join(arr, "-"))      // a-b-c
 write("Length: " + length(arr))             // 3`}
             </CodeBlock>
+
+            <DocsHeading level={2}>Reading input</DocsHeading>
+            <DocsParagraph>
+                Use <InlineCode>input()</InlineCode> in a Rui file to read a UTF-8 line from standard input. You can pass a prompt string. The line ending is removed, an empty line returns an empty string, and the end of input returns <InlineCode>null</InlineCode>. A final line without a line ending is returned before <InlineCode>null</InlineCode>.
+            </DocsParagraph>
+            <CodeBlock>{`suppose name = input("Name? ")
+if (name != null) {
+    write("Hello, {name}!")
+}`}</CodeBlock>
 
             <DocsHeading level={2}>Array Indexing and Slicing</DocsHeading>
 

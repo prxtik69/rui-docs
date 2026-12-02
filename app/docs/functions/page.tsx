@@ -38,7 +38,7 @@ export default function FunctionsPage() {
             </DocsParagraph>
 
             <CodeBlock>
-                define greet(name) {'{'}{'\n'}    write(&quot;Hello, &quot; + name + &quot;!&quot;){'\n'}{'}'}{'\n'}{'\n'}{`{/* Call the function */}`}{'\n'}greet(&quot;Alice&quot;){'\n'}greet(&quot;Bob&quot;)
+                define greet(name) {'{'}{'\n'}    write(&quot;Hello, &quot; + name + &quot;!&quot;){'\n'}{'}'}{'\n'}{'\n'}{`// Call the function`}{'\n'}greet(&quot;Alice&quot;){'\n'}greet(&quot;Bob&quot;)
             </CodeBlock>
 
             <DocsHeading level={2}>Functions with Multiple Parameters</DocsHeading>
@@ -78,7 +78,7 @@ export default function FunctionsPage() {
             </DocsParagraph>
 
             <CodeBlock>
-                define calculateArea(length, width) {'{'}{'\n'}    suppose area = length * width  {`{/* This variable is local to the function */}`}{'\n'}    return area{'\n'}{'}'}{'\n'}{'\n'}suppose result = calculateArea(5, 3){'\n'}write(&quot;Area: &quot; + result){'\n'}{`{/* write(area)  // This would cause an error - area is not defined here */}`}
+                define calculateArea(length, width) {'{'}{'\n'}    suppose area = length * width  {`// This variable is local to the function`}{'\n'}    return area{'\n'}{'}'}{'\n'}{'\n'}suppose result = calculateArea(5, 3){'\n'}write(&quot;Area: &quot; + result){'\n'}{`// write(area)  // This would cause an error - area is not defined here`}
             </CodeBlock>
 
             <DocsHeading level={2}>Example: Math Functions</DocsHeading>
@@ -88,7 +88,7 @@ export default function FunctionsPage() {
             </DocsParagraph>
 
             <CodeBlock>
-                define square(number) {'{'}{'\n'}    return number * number{'\n'}{'}'}{'\n'}{'\n'}define cube(number) {'{'}{'\n'}    return number * number * number{'\n'}{'}'}{'\n'}{'\n'}define isEven(number) {'{'}{'\n'}    return number % 2 == 0{'\n'}{'}'}{'\n'}{'\n'}{`{/* Use the functions */}`}{'\n'}write(&quot;Square of 5: &quot; + square(5)){'\n'}write(&quot;Cube of 3: &quot; + cube(3)){'\n'}write(&quot;Is 8 even? &quot; + isEven(8)){'\n'}write(&quot;Is 7 even? &quot; + isEven(7))
+                define square(number) {'{'}{'\n'}    return number * number{'\n'}{'}'}{'\n'}{'\n'}define cube(number) {'{'}{'\n'}    return number * number * number{'\n'}{'}'}{'\n'}{'\n'}define isEven(number) {'{'}{'\n'}    return number % 2 == 0{'\n'}{'}'}{'\n'}{'\n'}{`// Use the functions`}{'\n'}write(&quot;Square of 5: &quot; + square(5)){'\n'}write(&quot;Cube of 3: &quot; + cube(3)){'\n'}write(&quot;Is 8 even? &quot; + isEven(8)){'\n'}write(&quot;Is 7 even? &quot; + isEven(7))
             </CodeBlock>
 
             <DocsHeading level={2}>Example: String Functions</DocsHeading>
@@ -98,7 +98,7 @@ export default function FunctionsPage() {
             </DocsParagraph>
 
             <CodeBlock>
-                define createGreeting(name, age) {'{'}{'\n'}    suppose greeting = &quot;Hello, &quot; + name + &quot;! You are &quot; + age + &quot; years old.&quot;{'\n'}    return greeting{'\n'}{'}'}{'\n'}{'\n'}define formatName(firstName, lastName) {'{'}{'\n'}    return firstName + &quot; &quot; + lastName{'\n'}{'}'}{'\n'}{'\n'}{`{/* Use the functions */}`}{'\n'}suppose message = createGreeting(&quot;Alice&quot;, 25){'\n'}write(message){'\n'}{'\n'}suppose fullName = formatName(&quot;John&quot;, &quot;Doe&quot;){'\n'}write(&quot;Full name: &quot; + fullName)
+                define createGreeting(name, age) {'{'}{'\n'}    suppose greeting = &quot;Hello, &quot; + name + &quot;! You are &quot; + age + &quot; years old.&quot;{'\n'}    return greeting{'\n'}{'}'}{'\n'}{'\n'}define formatName(firstName, lastName) {'{'}{'\n'}    return firstName + &quot; &quot; + lastName{'\n'}{'}'}{'\n'}{'\n'}{`// Use the functions`}{'\n'}suppose message = createGreeting(&quot;Alice&quot;, 25){'\n'}write(message){'\n'}{'\n'}suppose fullName = formatName(&quot;John&quot;, &quot;Doe&quot;){'\n'}write(&quot;Full name: &quot; + fullName)
             </CodeBlock>
 
             <DocsHeading level={2}>Example: Calculator Functions</DocsHeading>
@@ -108,7 +108,7 @@ export default function FunctionsPage() {
             </DocsParagraph>
 
             <CodeBlock>
-                define add(a, b) {'{'}{'\n'}    return a + b{'\n'}{'}'}{'\n'}{'\n'}define subtract(a, b) {'{'}{'\n'}    return a - b{'\n'}{'}'}{'\n'}{'\n'}define multiply(a, b) {'{'}{'\n'}    return a * b{'\n'}{'}'}{'\n'}{'\n'}define divide(a, b) {'{'}{'\n'}    if (b != 0) {'{'}{'\n'}        return a / b{'\n'}    {'}'} else {'{'}{'\n'}        write(&quot;Error: Cannot divide by zero!&quot;){'\n'}        return 0{'\n'}    {'}'}{'\n'}{'}'}{'\n'}{'\n'}{`{/* Use the calculator */}`}{'\n'}suppose num1 = 10{'\n'}suppose num2 = 3{'\n'}{'\n'}write(&quot;Calculator Results:&quot;){'\n'}write(num1 + &quot; + &quot; + num2 + &quot; = &quot; + add(num1, num2)){'\n'}write(num1 + &quot; - &quot; + num2 + &quot; = &quot; + subtract(num1, num2)){'\n'}write(num1 + &quot; * &quot; + num2 + &quot; = &quot; + multiply(num1, num2)){'\n'}write(num1 + &quot; / &quot; + num2 + &quot; = &quot; + divide(num1, num2))
+                define add(a, b) {'{'}{'\n'}    return a + b{'\n'}{'}'}{'\n'}{'\n'}define subtract(a, b) {'{'}{'\n'}    return a - b{'\n'}{'}'}{'\n'}{'\n'}define multiply(a, b) {'{'}{'\n'}    return a * b{'\n'}{'}'}{'\n'}{'\n'}define divide(a, b) {'{'}{'\n'}    if (b != 0) {'{'}{'\n'}        return a / b{'\n'}    {'}'} else {'{'}{'\n'}        write(&quot;Error: Cannot divide by zero!&quot;){'\n'}        return 0{'\n'}    {'}'}{'\n'}{'}'}{'\n'}{'\n'}{`// Use the calculator`}{'\n'}suppose num1 = 10{'\n'}suppose num2 = 3{'\n'}{'\n'}write(&quot;Calculator Results:&quot;){'\n'}write(num1 + &quot; + &quot; + num2 + &quot; = &quot; + add(num1, num2)){'\n'}write(num1 + &quot; - &quot; + num2 + &quot; = &quot; + subtract(num1, num2)){'\n'}write(num1 + &quot; * &quot; + num2 + &quot; = &quot; + multiply(num1, num2)){'\n'}write(num1 + &quot; / &quot; + num2 + &quot; = &quot; + divide(num1, num2))
             </CodeBlock>
 
             <DocsHeading level={2}>Example: Temperature Converter</DocsHeading>
@@ -118,7 +118,7 @@ export default function FunctionsPage() {
             </DocsParagraph>
 
             <CodeBlock>
-                define celsiusToFahrenheit(celsius) {'{'}{'\n'}    suppose fahrenheit = (celsius * 9 / 5) + 32{'\n'}    return fahrenheit{'\n'}{'}'}{'\n'}{'\n'}define fahrenheitToCelsius(fahrenheit) {'{'}{'\n'}    suppose celsius = (fahrenheit - 32) * 5 / 9{'\n'}    return celsius{'\n'}{'}'}{'\n'}{'\n'}{`{/* Convert temperatures */}`}{'\n'}suppose celsius = 25{'\n'}suppose fahrenheit = celsiusToFahrenheit(celsius){'\n'}write(celsius + &quot;°C = &quot; + fahrenheit + &quot;°F&quot;){'\n'}{'\n'}suppose fahrenheit = 77{'\n'}suppose celsius = fahrenheitToCelsius(fahrenheit){'\n'}write(fahrenheit + &quot;°F = &quot; + celsius + &quot;°C&quot;)
+                define celsiusToFahrenheit(celsius) {'{'}{'\n'}    suppose fahrenheit = (celsius * 9 / 5) + 32{'\n'}    return fahrenheit{'\n'}{'}'}{'\n'}{'\n'}define fahrenheitToCelsius(fahrenheit) {'{'}{'\n'}    suppose celsius = (fahrenheit - 32) * 5 / 9{'\n'}    return celsius{'\n'}{'}'}{'\n'}{'\n'}{`// Convert temperatures`}{'\n'}suppose celsius = 25{'\n'}suppose fahrenheit = celsiusToFahrenheit(celsius){'\n'}write(celsius + &quot;°C = &quot; + fahrenheit + &quot;°F&quot;){'\n'}{'\n'}suppose fahrenheit = 77{'\n'}suppose celsius = fahrenheitToCelsius(fahrenheit){'\n'}write(fahrenheit + &quot;°F = &quot; + celsius + &quot;°C&quot;)
             </CodeBlock>
 
             <DocsHeading level={2}>Recursive Functions</DocsHeading>
@@ -154,15 +154,28 @@ write("Factorial of 5: " + factorial(5))  // 120`}
 
 write("Fibonacci sequence:")
 suppose i = 0
-until (i < 10) {
+until (i >= 10) {
     write("F(" + i + ") = " + fibonacci(i))
-    suppose i = i + 1
+    i += 1
 }`}
             </CodeBlock>
 
             <DocsParagraph>
                 <DocsStrong>Important:</DocsStrong> Recursive functions need a base case (stopping condition) to prevent infinite recursion.
             </DocsParagraph>
+
+            <DocsHeading level={2}>Anonymous functions</DocsHeading>
+            <DocsParagraph>
+                Use <InlineCode>define(parameters) {"{ ... }"}</InlineCode> in an expression to create a function without a name. Store it in a variable, return it from another function, or pass it as a callback. It can read variables from the scope where you defined it.
+            </DocsParagraph>
+            <CodeBlock>{`define makeAdder(amount) {
+    return define(value) {
+        return value + amount
+    }
+}
+
+suppose addTwo = makeAdder(2)
+write([3, 4].map(addTwo))  // [5, 6]`}</CodeBlock>
 
             <DocsHeading level={2}>Function Best Practices</DocsHeading>
 
@@ -176,7 +189,7 @@ until (i < 10) {
             </DocsList>
 
             <CodeBlock>
-                {`{/* Good function example */}`}{'\n'}define calculateCircleArea(radius) {'{'}{'\n'}    {`{/* Calculate the area of a circle given its radius */}`}{'\n'}    suppose pi = 3.14159{'\n'}    suppose area = pi * radius * radius{'\n'}    return area{'\n'}{'}'}{'\n'}{'\n'}{`{/* Use the function */}`}{'\n'}suppose radius = 5{'\n'}suppose area = calculateCircleArea(radius){'\n'}write(&quot;Area of circle with radius &quot; + radius + &quot;: &quot; + area)
+                {`// Good function example`}{'\n'}define calculateCircleArea(radius) {'{'}{'\n'}    {`// Calculate the area of a circle given its radius`}{'\n'}    suppose pi = 3.14159{'\n'}    suppose area = pi * radius * radius{'\n'}    return area{'\n'}{'}'}{'\n'}{'\n'}{`// Use the function`}{'\n'}suppose radius = 5{'\n'}suppose area = calculateCircleArea(radius){'\n'}write(&quot;Area of circle with radius &quot; + radius + &quot;: &quot; + area)
             </CodeBlock>
 
             <DocsHeading level={2}>Next Steps</DocsHeading>

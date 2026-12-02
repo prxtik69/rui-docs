@@ -64,6 +64,23 @@ write(x + y)`}
                 <DocsListItem><DocsStrong>Mixed usage:</DocsStrong> You can mix both styles in the same file</DocsListItem>
             </DocsList>
 
+            <DocsHeading level={2}>Multiline expressions</DocsHeading>
+            <DocsParagraph>
+                An expression can continue after a binary or logical operator. You can also break lines just inside control headers and index or slice brackets, including around the slice colon. A newline after a complete expression still ends the statement.
+            </DocsParagraph>
+            <CodeBlock>{`suppose values = [10, 20, 30, 40]
+if (
+    values[0] == 10 and
+    length(values) == 4
+) {
+    write(1 +
+        2)
+    write(values[
+        1 :
+        3
+    ])
+}`}</CodeBlock>
+
             <DocsHeading level={2}>Code Organization</DocsHeading>
 
             <DocsParagraph>
@@ -77,6 +94,7 @@ define greet(name) {
 }
 
 // Conditional statement
+suppose age = 18
 if (age >= 18) {
     write("You are an adult")
 } else {
@@ -84,9 +102,10 @@ if (age >= 18) {
 }
 
 // Loop structure
-until (count < 5) {
+suppose count = 0
+until (count >= 5) {
     write("Count: " + count)
-    suppose count = count + 1
+    count += 1
 }`}
             </CodeBlock>
 

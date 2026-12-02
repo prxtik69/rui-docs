@@ -10,7 +10,7 @@ import {
 export default function ConditionalsPage() {
     return (
         <DocsContent>
-            <DocsHeading level={1}>Conditionals</DocsHeading>
+            <DocsHeading level={1}>Control Flow</DocsHeading>
 
             <DocsParagraph>
                 Conditionals allow your program to make decisions and execute different code based on conditions. Rui supports <InlineCode>if</InlineCode>, <InlineCode>else</InlineCode>, and <InlineCode>until</InlineCode> statements.
@@ -79,9 +79,40 @@ if (score >= 90) {
 
 until (count >= 5) {
     write(count)
-    suppose count = count + 1
+    count += 1
 }`}
             </CodeBlock>
+
+            <DocsHeading level={2}>While and for loops</DocsHeading>
+            <DocsParagraph>
+                <InlineCode>while</InlineCode> repeats while its condition is true. A <InlineCode>for</InlineCode> loop binds each array value or string character, or each key of an object. With two bindings, it provides the index or key followed by the value. Use <InlineCode>continue</InlineCode> to skip to the next iteration and <InlineCode>break</InlineCode> to exit the loop.
+            </DocsParagraph>
+            <CodeBlock>{`suppose count = 0
+while (count < 2)
+{
+    write(count)
+    count += 1
+}
+
+for (index, name in ["Ada", "Lin"]) {
+    write(index, name)
+}
+
+for (key, value in {name: "Ada", city: "London"}) {
+    write(key, value)
+}`}</CodeBlock>
+
+            <DocsParagraph>
+                An opening block brace can go on the following line. An <InlineCode>else</InlineCode> can also start on a new line after the previous closing brace.
+            </DocsParagraph>
+            <CodeBlock>{`if (false)
+{
+    write("skipped")
+}
+else
+{
+    write("ran")
+}`}</CodeBlock>
 
             <DocsHeading level={2}>Comparison in Conditions</DocsHeading>
 
@@ -186,7 +217,7 @@ if (guess == secretNumber) {
 write("Starting countdown...")
 until (countdown <= 0) {
     write(countdown)
-    suppose countdown = countdown - 1
+    countdown -= 1
 }
 write("Blast off!")`}
             </CodeBlock>
@@ -208,16 +239,17 @@ suppose englishScore = 78
 suppose average = (mathScore + scienceScore + englishScore) / 3
 
 // Determine grade
+suppose grade = "F"
 if (average >= 90) {
-    suppose grade = "A"
+    grade = "A"
 } else if (average >= 80) {
-    suppose grade = "B"
+    grade = "B"
 } else if (average >= 70) {
-    suppose grade = "C"
+    grade = "C"
 } else if (average >= 60) {
-    suppose grade = "D"
+    grade = "D"
 } else {
-    suppose grade = "F"
+    grade = "F"
 }
 
 // Display results

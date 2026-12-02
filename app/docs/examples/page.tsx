@@ -102,10 +102,10 @@ define countWords(text) {
     until (i >= length(words)) {
         suppose word = words[i]
         if (word != "") {
-            if (counts[word] == null) {
-                counts[word] = 1
-            } else {
+            if (has(counts, word)) {
                 counts[word] = counts[word] + 1
+            } else {
+                counts[word] = 1
             }
         }
         i = i + 1
@@ -307,7 +307,7 @@ until (i >= length(temperatures)) {
 
 // Interactive conversion
 suppose roomTemp = 22
-write("\nRoom temperature conversions:")
+write("\\nRoom temperature conversions:")
 write("Room temp: " + roomTemp + "°C")
 write("In Fahrenheit: " + celsiusToFahrenheit(roomTemp) + "°F")
 write("In Kelvin: " + celsiusToKelvin(roomTemp) + "K")`}
@@ -343,7 +343,7 @@ define playGuessingGame() {
     suppose guesses = [50, 25, 37, 31, 34, 32, 33]
 
     suppose i = 0
-    until (i >= length(guesses) and attempts >= maxAttempts) {
+    until (i >= length(guesses) or attempts >= maxAttempts) {
         suppose guess = guesses[i]
         attempts = attempts + 1
 

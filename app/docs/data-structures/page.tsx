@@ -6,7 +6,8 @@ import {
     DocsList,
     DocsListItem,
     DocsLink,
-    DocsStrong
+    DocsStrong,
+    InlineCode,
 } from "@/components/docs-content"
 
 export default function DataStructuresPage() {
@@ -40,9 +41,28 @@ export default function DataStructuresPage() {
                 Arrays come with built-in methods for manipulation:
             </DocsParagraph>
 
-            <CodeBlock>
-                suppose arr = [1, 2, 3]{'\n'}write(&quot;Original: &quot; + arr)  {/* [1, 2, 3] */}{'\n'}{'\n'}{/* Add elements to the end */}{'\n'}arr.push(4, 5){'\n'}write(&quot;After push: &quot; + arr)  {/* [1, 2, 3, 4, 5] */}{'\n'}{'\n'}{/* Remove and return last element */}{'\n'}suppose last = arr.pop(){'\n'}write(&quot;Popped: &quot; + last)  {/* 5{'\n'}write(&quot;After pop: &quot; + arr)  {/* [1, 2, 3, 4]{'\n'}{'\n'}{/* Remove and return first element */}{'\n'}suppose first = arr.shift(){'\n'}write(&quot;Shifted: &quot; + first)  {/* 1 */}{'\n'}write(&quot;After shift: &quot; + arr)  {/* [2, 3, 4] */}{'\n'}{'\n'}{/* Add elements to the beginning */}{'\n'}arr.unshift(0){'\n'}write(&quot;After unshift: &quot; + arr)  {/* [0, 2, 3, 4] */}
-            </CodeBlock>
+            <CodeBlock>{`suppose arr = [1, 2, 3]
+arr.push(4, 5)
+write(arr)           // [1, 2, 3, 4, 5]
+write(arr.pop())     // 5
+write(arr.shift())   // 1
+arr.unshift(0)
+write(arr)           // [0, 2, 3, 4]`}</CodeBlock>
+
+            <DocsHeading level={3}>Array callbacks</DocsHeading>
+            <DocsParagraph>
+                The <InlineCode>map</InlineCode>, <InlineCode>filter</InlineCode>, <InlineCode>find</InlineCode>, <InlineCode>some</InlineCode>, and <InlineCode>every</InlineCode> methods offer the value and its zero-based index. A unary callback receives the value. <InlineCode>reduce</InlineCode> offers the accumulator and value. A <InlineCode>sort</InlineCode> comparator receives the two values being compared. Rui checks the callback and its arity before iteration, even on an empty array.
+            </DocsParagraph>
+            <CodeBlock>{`suppose numbers = [10, 20, 30]
+write(numbers.map(str))  // ["10", "20", "30"]
+write(numbers.map(define(value, index) { return value + index }))  // [10, 21, 32]
+write(numbers.filter(define(value) { return value >= 20 }))       // [20, 30]`}</CodeBlock>
+            <DocsParagraph>
+                <InlineCode>some</InlineCode> returns true at the first truthy result. <InlineCode>every</InlineCode> returns false at the first falsy result. On an empty array, <InlineCode>some</InlineCode> returns false and <InlineCode>every</InlineCode> returns true.
+            </DocsParagraph>
+            <CodeBlock>{`write([0, 2].some(define(value, index) { return index == 1 and value })) // true
+write([1, 0].every(define(value) { return value })) // false
+write([].some(abs), [].every(abs)) // false true`}</CodeBlock>
 
             <DocsHeading level={3}>Array Slicing</DocsHeading>
 
@@ -50,9 +70,11 @@ export default function DataStructuresPage() {
                 Extract portions of arrays using slice notation:
             </DocsParagraph>
 
-            <CodeBlock>
-                suppose arr = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]{'\n'}{'\n'}write(&quot;First 3: &quot; + arr[:3])      {/* [1, 2, 3] */}{'\n'}write(&quot;Last 2: &quot; + arr[-2:])      {/* [9, 10]{'\n'}write(&quot;Middle: &quot; + arr[2:6])      {/* [3, 4, 5, 6]{'\n'}write(&quot;From index 5: &quot; + arr[5:]) {/* [6, 7, 8, 9, 10]{'\n'}write(&quot;Every other: &quot; + arr[::2])  {/* [1, 3, 5, 7, 9]
-            </CodeBlock>
+            <CodeBlock>{`suppose arr = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+write(arr[:3])     // [1, 2, 3]
+write(arr[-2:])    // [9, 10]
+write(arr[2:6])    // [3, 4, 5, 6]
+write(arr[5:])     // [6, 7, 8, 9, 10]`}</CodeBlock>
 
             <DocsHeading level={3}>Array Iteration</DocsHeading>
 
@@ -61,7 +83,7 @@ export default function DataStructuresPage() {
             </DocsParagraph>
 
             <CodeBlock>
-                suppose fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;orange&quot;]{'\n'}suppose i = 0{'\n'}{'\n'}until (i &lt; length(fruits)) {'{'}{'\n'}    write(&quot;Fruit &quot; + (i + 1) + &quot;: &quot; + fruits[i]){'\n'}    i = i + 1{'\n'}{'}'}{'\n'}{'\n'}{/* Alternative: using forEach-like approach */}{'\n'}suppose j = 0{'\n'}until (j &lt; length(fruits)) {'{'}{'\n'}    write(&quot;I like &quot; + fruits[j]){'\n'}    j = j + 1{'\n'}{'}'}
+                suppose fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;orange&quot;]{'\n'}suppose i = 0{'\n'}{'\n'}until (i &gt;= length(fruits)) {'{'}{'\n'}    write(&quot;Fruit &quot; + (i + 1) + &quot;: &quot; + fruits[i]){'\n'}    i = i + 1{'\n'}{'}'}{'\n'}{'\n'}{/* Alternative: using forEach-like approach */}{'\n'}suppose j = 0{'\n'}until (j &gt;= length(fruits)) {'{'}{'\n'}    write(&quot;I like &quot; + fruits[j]){'\n'}    j = j + 1{'\n'}{'}'}
             </CodeBlock>
 
             <DocsHeading level={2}>Objects</DocsHeading>
@@ -107,7 +129,7 @@ export default function DataStructuresPage() {
             </DocsParagraph>
 
             <CodeBlock>
-                suppose students = [{'\n'}    {'{'}{'\n'}        name: &quot;Alice&quot;,{'\n'}        grades: [85, 92, 78, 96],{'\n'}        major: &quot;Computer Science&quot;{'\n'}    {'}'},{'\n'}    {'{'}{'\n'}        name: &quot;Bob&quot;,{'\n'}        grades: [78, 85, 82, 88],{'\n'}        major: &quot;Mathematics&quot;{'\n'}    {'}'}{'\n'}]{'\n'}{'\n'}{/* Calculate average grade for each student */}{'\n'}suppose i = 0{'\n'}until (i &lt; length(students)) {'{'}{'\n'}    suppose student = students[i]{'\n'}    suppose total = 0{'\n'}    suppose j = 0{'\n'}{'\n'}    until (j &lt; length(student.grades)) {'{'}{'\n'}        total = total + student.grades[j]{'\n'}        j = j + 1{'\n'}    {'}'}{'\n'}{'\n'}    suppose average = total / length(student.grades){'\n'}    write(student.name + &quot; (&quot; + student.major + &quot;): &quot; + average){'\n'}    i = i + 1{'\n'}{'}'}
+                suppose students = [{'\n'}    {'{'}{'\n'}        name: &quot;Alice&quot;,{'\n'}        grades: [85, 92, 78, 96],{'\n'}        major: &quot;Computer Science&quot;{'\n'}    {'}'},{'\n'}    {'{'}{'\n'}        name: &quot;Bob&quot;,{'\n'}        grades: [78, 85, 82, 88],{'\n'}        major: &quot;Mathematics&quot;{'\n'}    {'}'}{'\n'}]{'\n'}{'\n'}{/* Calculate average grade for each student */}{'\n'}suppose i = 0{'\n'}until (i &gt;= length(students)) {'{'}{'\n'}    suppose student = students[i]{'\n'}    suppose total = 0{'\n'}    suppose j = 0{'\n'}{'\n'}    until (j &gt;= length(student.grades)) {'{'}{'\n'}        total = total + student.grades[j]{'\n'}        j = j + 1{'\n'}    {'}'}{'\n'}{'\n'}    suppose average = total / length(student.grades){'\n'}    write(student.name + &quot; (&quot; + student.major + &quot;): &quot; + average){'\n'}    i = i + 1{'\n'}{'}'}
             </CodeBlock>
 
             <DocsHeading level={2}>Best Practices</DocsHeading>
@@ -127,13 +149,13 @@ export default function DataStructuresPage() {
             </DocsParagraph>
 
             <CodeBlock>
-                {/* Pattern 1: Filtering arrays */}{'\n'}suppose numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]{'\n'}suppose evens = []{'\n'}suppose i = 0{'\n'}{'\n'}until (i &lt; length(numbers)) {'{'}{'\n'}    if (numbers[i] % 2 == 0) {'{'}{'\n'}        evens.push(numbers[i]){'\n'}    {'}'}{'\n'}    i = i + 1{'\n'}{'}'}{'\n'}write(&quot;Even numbers: &quot; + evens){'\n'}{'\n'}{/* Pattern 2: Finding maximum value */}{'\n'}suppose scores = [85, 92, 78, 96, 88]{'\n'}suppose max = scores[0]{'\n'}suppose j = 1{'\n'}{'\n'}until (j &lt; length(scores)) {'{'}{'\n'}    if (scores[j] &gt; max) {'{'}{'\n'}        max = scores[j]{'\n'}    {'}'}{'\n'}    j = j + 1{'\n'}{'}'}{'\n'}write(&quot;Highest score: &quot; + max)
+                {/* Pattern 1: Filtering arrays */}{'\n'}suppose numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]{'\n'}suppose evens = []{'\n'}suppose i = 0{'\n'}{'\n'}until (i &gt;= length(numbers)) {'{'}{'\n'}    if (numbers[i] % 2 == 0) {'{'}{'\n'}        evens.push(numbers[i]){'\n'}    {'}'}{'\n'}    i = i + 1{'\n'}{'}'}{'\n'}write(&quot;Even numbers: &quot; + evens){'\n'}{'\n'}{/* Pattern 2: Finding maximum value */}{'\n'}suppose scores = [85, 92, 78, 96, 88]{'\n'}suppose max = scores[0]{'\n'}suppose j = 1{'\n'}{'\n'}until (j &gt;= length(scores)) {'{'}{'\n'}    if (scores[j] &gt; max) {'{'}{'\n'}        max = scores[j]{'\n'}    {'}'}{'\n'}    j = j + 1{'\n'}{'}'}{'\n'}write(&quot;Highest score: &quot; + max)
             </CodeBlock>
 
             <DocsHeading level={2}>Next Steps</DocsHeading>
 
             <DocsParagraph>
-                Now that you understand data structures, learn about <DocsLink href="/docs/string-manipulation">String Manipulation</DocsLink> to work with text data effectively.
+                Now that you understand data structures, learn about <DocsLink href="/docs/strings">String Manipulation</DocsLink> to work with text data effectively.
             </DocsParagraph>
         </DocsContent>
     )

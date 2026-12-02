@@ -51,7 +51,7 @@ export default function DataTypesPage() {
             </DocsParagraph>
 
             <CodeBlock>
-                suppose isStudent = true{'\n'}suppose isWorking = false{'\n'}suppose isAdult = age &gt;= 18{'\n'}{'\n'}write(&quot;Is student: &quot; + isStudent){'\n'}write(&quot;Is working: &quot; + isWorking){'\n'}write(&quot;Is adult: &quot; + isAdult)
+                suppose isStudent = true{'\n'}suppose isWorking = false{'\n'}suppose age = 18{'\n'}suppose isAdult = age &gt;= 18{'\n'}{'\n'}write(&quot;Is student: &quot; + isStudent){'\n'}write(&quot;Is working: &quot; + isWorking){'\n'}write(&quot;Is adult: &quot; + isAdult)
             </CodeBlock>
 
             <DocsHeading level={3}>Null</DocsHeading>
@@ -107,7 +107,7 @@ export default function DataTypesPage() {
             </DocsParagraph>
 
             <CodeBlock>
-                suppose value = 42{'\n'}{'\n'}{/* Check if value is a number */}{'\n'}if (value is number) {'{'}{'\n'}    write(&quot;Value is a number&quot;){'\n'}{'}'}{'\n'}{'\n'}suppose text = &quot;Hello&quot;{'\n'}if (text is string) {'{'}{'\n'}    write(&quot;Text is a string&quot;){'\n'}{'}'}
+                suppose value = 42{'\n'}{'\n'}{/* Check if value is a number */}{'\n'}if (type(value) == &quot;number&quot;) {'{'}{'\n'}    write(&quot;Value is a number&quot;){'\n'}{'}'}{'\n'}{'\n'}suppose text = &quot;Hello&quot;{'\n'}if (type(text) == &quot;string&quot;) {'{'}{'\n'}    write(&quot;Text is a string&quot;){'\n'}{'}'}
             </CodeBlock>
 
             <DocsHeading level={2}>Type Conversion</DocsHeading>

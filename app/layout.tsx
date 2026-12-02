@@ -1,39 +1,23 @@
 import type { Metadata } from "next";
-import { Lexend } from "next/font/google";
+import { Geist } from "next/font/google";
 import "./globals.css";
+import { SiteHeader } from "@/components/site-header";
 import { ThemeProvider } from "@/components/theme-provider";
 
-const lexend = Lexend({
-  variable: "--font-lexend",
-  subsets: ["latin"],
-});
-
-
+const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Rui - Simple Programming Language",
-  description: "A beginner-friendly, lightweight programming language inspired by JavaScript",
-  icons: {
-    icon: "/logo.svg",
-  },
+  title: "Rui Programming Language",
+  description: "Learn Rui, a lightweight programming language with readable syntax. Find installation instructions, language guides, and runnable examples.",
+  icons: { icon: "/logo.svg" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${lexend.variable} antialiased`}
-      >
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
+      <body className={geist.variable}>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+          <SiteHeader />
           {children}
         </ThemeProvider>
       </body>
